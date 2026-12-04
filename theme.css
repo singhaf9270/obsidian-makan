@@ -2639,3 +2639,83 @@ body.nv-folder-colors-enabled.nv-folder-mode-depth .nav-folder .nav-folder .nav-
   .markdown-rendered img { page-break-inside: avoid; }
   .nv-paper.markdown-preview-view .markdown-preview-sizer { padding: 0; border: 0; box-shadow: none; }
 }
+
+/* ============================================================
+   11 · Tags (Reading View, Live Preview & Source Mode)
+   Keep rendered and editor tags visually consistent.
+   ============================================================ */
+
+body {
+  --tag-radius: var(--nv-tag-radius, 6px);
+  --tag-padding-x: .58em;
+  --tag-padding-y: .16em;
+  --tag-size: var(--nv-tag-size, .82em);
+}
+
+/* Rendered Markdown tags */
+.markdown-rendered a.tag,
+.markdown-preview-view a.tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin: 0 .12em;
+  padding: var(--tag-padding-y) var(--tag-padding-x);
+  border: 1px solid var(--tag-border-color, var(--background-modifier-border));
+  border-radius: var(--tag-radius, 6px);
+  background: var(--tag-background, var(--background-modifier-selected));
+  color: var(--tag-color, var(--text-accent));
+  font-size: var(--tag-size, .82em);
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.markdown-rendered a.tag:hover,
+.markdown-preview-view a.tag:hover {
+  color: var(--tag-color-hover, var(--text-normal));
+  background: var(--tag-background-hover, var(--background-modifier-hover));
+  border-color: var(--tag-border-color-hover, var(--text-accent));
+  text-decoration: none;
+}
+
+/* Live Preview and Source Mode tags */
+.markdown-source-view.mod-cm6 .cm-hashtag {
+  display: inline;
+  padding: var(--tag-padding-y, .16em) var(--tag-padding-x, .58em);
+  border: 1px solid var(--tag-border-color, var(--background-modifier-border));
+  border-radius: var(--tag-radius, 6px);
+  background: var(--tag-background, var(--background-modifier-selected));
+  color: var(--tag-color, var(--text-accent));
+  font-size: var(--tag-size, .82em);
+  font-weight: 600;
+  line-height: 1.7;
+  text-decoration: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+.markdown-source-view.mod-cm6 .cm-hashtag:hover {
+  color: var(--tag-color-hover, var(--text-normal));
+  background: var(--tag-background-hover, var(--background-modifier-hover));
+  border-color: var(--tag-border-color-hover, var(--text-accent));
+}
+
+/* Make the hash marker quieter without changing the tag text */
+.markdown-source-view.mod-cm6 .cm-hashtag-begin {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+/* Avoid clipping tags in RTL notes and narrow panes */
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+  --tag-max-width: 100%;
+}
+.markdown-rendered a.tag {
+  overflow-wrap: anywhere;
+}
