@@ -1779,7 +1779,6 @@ body.nv-spacious    { --nv-nav-height: 38px; --nav-item-padding: 8px 12px; --nv-
   --text-warning: var(--nv-custom-text-warning, #895d00);
   --color-red: #c23853;
   --color-orange: #d97706;
-  --color-yellow: #b45309;
   --color-green: #24764c;
   --color-cyan: #08778b;
   --color-blue: #3069b4;
@@ -1787,7 +1786,6 @@ body.nv-spacious    { --nv-nav-height: 38px; --nav-item-padding: 8px 12px; --nv-
   --color-pink: #b5387b;
   --color-red-rgb: 194, 56, 83;
   --color-orange-rgb: 217, 119, 6;
-  --color-yellow-rgb: 180, 83, 9;
   --color-green-rgb: 36, 118, 76;
   --color-cyan-rgb: 8, 119, 139;
   --color-blue-rgb: 48, 105, 180;
@@ -1828,7 +1826,6 @@ body.nv-spacious    { --nv-nav-height: 38px; --nav-item-padding: 8px 12px; --nv-
   --text-warning: var(--nv-custom-text-warning, #f2d18a);
   --color-red: #fb7185;
   --color-orange: #fbbf24;
-  --color-yellow: #f5d061;
   --color-green: #6ee0a4;
   --color-cyan: #5fd4e6;
   --color-blue: #7aa7f7;
@@ -1836,7 +1833,6 @@ body.nv-spacious    { --nv-nav-height: 38px; --nav-item-padding: 8px 12px; --nv-
   --color-pink: #f472b6;
   --color-red-rgb: 251, 113, 133;
   --color-orange-rgb: 251, 191, 36;
-  --color-yellow-rgb: 245, 208, 97;
   --color-green-rgb: 110, 224, 164;
   --color-cyan-rgb: 95, 212, 230;
   --color-blue-rgb: 122, 167, 247;
