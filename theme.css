@@ -2667,7 +2667,7 @@ body.nv-tag-style-custom .markdown-preview-view a.tag {
   max-width: 100%;
   margin: 0 .12em;
   padding: var(--tag-padding-y) var(--tag-padding-x);
-  border: 1px solid var(--tag-border-color, var(--background-modifier-border));
+  border: 0;
   border-radius: var(--tag-radius, 6px);
   background: var(--tag-background, var(--background-modifier-selected));
   color: var(--tag-color, var(--text-accent));
@@ -2678,44 +2678,56 @@ body.nv-tag-style-custom .markdown-preview-view a.tag {
   white-space: normal;
   overflow-wrap: anywhere;
   vertical-align: baseline;
-  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+  box-shadow: none;
+  transition: color .16s ease, background-color .16s ease;
 }
 
 body.nv-tag-style-custom .markdown-rendered a.tag:hover,
 body.nv-tag-style-custom .markdown-preview-view a.tag:hover {
   color: var(--tag-color-hover, var(--text-normal));
   background: var(--tag-background-hover, var(--background-modifier-hover));
-  border-color: var(--tag-border-color-hover, var(--text-accent));
+  border: 0;
+  box-shadow: none;
   text-decoration: none;
 }
 
-/* Live Preview and Source Mode tags */
+/* Live Preview and Source Mode tags.
+   CodeMirror splits the # marker and tag text into separate spans;
+   style them as one continuous pill without a seam between the spans. */
 body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag {
   display: inline;
-  padding: var(--tag-padding-y, .16em) var(--tag-padding-x, .58em);
-  border: 1px solid var(--tag-border-color, var(--background-modifier-border));
-  border-radius: var(--tag-radius, 6px);
+  padding-block: var(--tag-padding-y, .16em);
+  border: 0;
+  border-radius: 0;
   background: var(--tag-background, var(--background-modifier-selected));
   color: var(--tag-color, var(--text-accent));
   font-size: var(--tag-size, .82em);
   font-weight: 600;
   line-height: 1.7;
   text-decoration: none;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+  box-shadow: none;
+  transition: color .16s ease, background-color .16s ease;
+}
+
+body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag-begin {
+  padding-inline-start: var(--tag-padding-x, .58em);
+  border-start-start-radius: var(--tag-radius, 6px);
+  border-end-start-radius: var(--tag-radius, 6px);
+  color: inherit;
+  font-weight: 600;
+}
+
+body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag-end {
+  padding-inline-end: var(--tag-padding-x, .58em);
+  border-start-end-radius: var(--tag-radius, 6px);
+  border-end-end-radius: var(--tag-radius, 6px);
 }
 
 body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag:hover {
   color: var(--tag-color-hover, var(--text-normal));
   background: var(--tag-background-hover, var(--background-modifier-hover));
-  border-color: var(--tag-border-color-hover, var(--text-accent));
-}
-
-/* Make the hash marker quieter without changing the tag text */
-body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag-begin {
-  color: var(--text-faint);
-  font-weight: 500;
+  border: 0;
+  box-shadow: none;
 }
 
 /* Avoid clipping tags in RTL notes and narrow panes */
