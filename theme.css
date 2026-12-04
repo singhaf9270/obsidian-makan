@@ -757,6 +757,16 @@ settings:
     value: nv-link-dashed
   - label: نقطه‌چین (Dotted)
     value: nv-link-dotted
+- id: nv-tag-appearance-mode
+  title: ظاهر تگ‌ها / Tag Appearance
+  type: class-select
+  allowEmpty: false
+  default: nv-tag-style-default
+  options:
+  - label: پیش‌فرض Obsidian
+    value: nv-tag-style-default
+  - label: سفارشی ماکان
+    value: nv-tag-style-custom
 - id: nv-tag-preset
   title: شکل پیش‌فرض تگ‌ها / Tag Shape Preset
   type: class-select
@@ -2016,15 +2026,15 @@ body.nv-h-preset-numbered :is(.markdown-rendered, .markdown-source-view.mod-cm6)
 }
 
 /* Tag Presets */
-body.nv-tag-preset-pill    { --tag-radius: 999px; --tag-padding-x: 0.75em; }
-body.nv-tag-preset-sharp   { --tag-radius: 3px; }
-body.nv-tag-preset-soft    { --tag-radius: 8px; --tag-padding-x: .55em; }
-body.nv-tag-preset-minimal { --tag-radius: 2px; --tag-padding-x: .35em; }
-body.nv-tag-preset-compact { --tag-radius: 4px; --tag-padding-x: .4em; }
-body.nv-tag-preset-outline :is(.tag, .cm-hashtag) { background: transparent; border: 1px solid var(--tag-color); }
-body.nv-tag-preset-color   :is(.tag, .cm-hashtag) { background: color-mix(in srgb, var(--tag-color) 14%, var(--background-secondary)); }
-body.nv-tag-preset-contrast :is(.tag, .cm-hashtag) { color: var(--text-on-accent); background: var(--interactive-accent); }
-body.nv-tag-preset-raised  :is(.tag, .cm-hashtag) { box-shadow: 0 2px 5px rgba(0, 0, 0, .14); }
+body.nv-tag-style-custom.nv-tag-preset-pill    { --tag-radius: 999px; --tag-padding-x: 0.75em; }
+body.nv-tag-style-custom.nv-tag-preset-sharp   { --tag-radius: 3px; }
+body.nv-tag-style-custom.nv-tag-preset-soft    { --tag-radius: 8px; --tag-padding-x: .55em; }
+body.nv-tag-style-custom.nv-tag-preset-minimal { --tag-radius: 2px; --tag-padding-x: .35em; }
+body.nv-tag-style-custom.nv-tag-preset-compact { --tag-radius: 4px; --tag-padding-x: .4em; }
+body.nv-tag-style-custom.nv-tag-preset-outline :is(.tag, .cm-hashtag) { background: transparent; border: 1px solid var(--tag-color); }
+body.nv-tag-style-custom.nv-tag-preset-color   :is(.tag, .cm-hashtag) { background: color-mix(in srgb, var(--tag-color) 14%, var(--background-secondary)); }
+body.nv-tag-style-custom.nv-tag-preset-contrast :is(.tag, .cm-hashtag) { color: var(--text-on-accent); background: var(--interactive-accent); }
+body.nv-tag-style-custom.nv-tag-preset-raised  :is(.tag, .cm-hashtag) { box-shadow: 0 2px 5px rgba(0, 0, 0, .14); }
 
 /* Table Presets */
 body.nv-table-preset-minimal { --table-row-even-background: transparent; --table-row-odd-background: transparent; }
@@ -2642,10 +2652,25 @@ body.nv-folder-colors-enabled.nv-folder-mode-depth .nav-folder .nav-folder .nav-
 
 /* ============================================================
    11 · Tags (Reading View, Live Preview & Source Mode)
-   Keep rendered and editor tags visually consistent.
+   Custom styling is opt-in; default mode restores Obsidian tags.
    ============================================================ */
 
-body {
+/* Explicitly restore Obsidian's native tag appearance when custom mode is off. */
+body.nv-tag-style-default {
+  --tag-color: var(--text-accent);
+  --tag-color-hover: var(--text-accent-hover);
+  --tag-background: var(--background-modifier-hover);
+  --tag-background-hover: var(--background-modifier-active-hover);
+  --tag-border-color: transparent;
+  --tag-border-color-hover: transparent;
+  --tag-radius: 4px;
+  --tag-padding-x: .4em;
+  --tag-padding-y: .1em;
+  --tag-size: .9em;
+}
+
+/* Makan custom tag styling */
+body.nv-tag-style-custom {
   --tag-radius: var(--nv-tag-radius, 6px);
   --tag-padding-x: .58em;
   --tag-padding-y: .16em;
@@ -2653,8 +2678,8 @@ body {
 }
 
 /* Rendered Markdown tags */
-.markdown-rendered a.tag,
-.markdown-preview-view a.tag {
+body.nv-tag-style-custom .markdown-rendered a.tag,
+body.nv-tag-style-custom .markdown-preview-view a.tag {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
@@ -2674,8 +2699,8 @@ body {
   transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
 
-.markdown-rendered a.tag:hover,
-.markdown-preview-view a.tag:hover {
+body.nv-tag-style-custom .markdown-rendered a.tag:hover,
+body.nv-tag-style-custom .markdown-preview-view a.tag:hover {
   color: var(--tag-color-hover, var(--text-normal));
   background: var(--tag-background-hover, var(--background-modifier-hover));
   border-color: var(--tag-border-color-hover, var(--text-accent));
@@ -2683,7 +2708,7 @@ body {
 }
 
 /* Live Preview and Source Mode tags */
-.markdown-source-view.mod-cm6 .cm-hashtag {
+body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag {
   display: inline;
   padding: var(--tag-padding-y, .16em) var(--tag-padding-x, .58em);
   border: 1px solid var(--tag-border-color, var(--background-modifier-border));
@@ -2699,14 +2724,14 @@ body {
   transition: color .16s ease, background-color .16s ease, border-color .16s ease;
 }
 
-.markdown-source-view.mod-cm6 .cm-hashtag:hover {
+body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag:hover {
   color: var(--tag-color-hover, var(--text-normal));
   background: var(--tag-background-hover, var(--background-modifier-hover));
   border-color: var(--tag-border-color-hover, var(--text-accent));
 }
 
 /* Make the hash marker quieter without changing the tag text */
-.markdown-source-view.mod-cm6 .cm-hashtag-begin {
+body.nv-tag-style-custom .markdown-source-view.mod-cm6 .cm-hashtag-begin {
   color: var(--text-faint);
   font-weight: 500;
 }
